@@ -1,0 +1,17 @@
+services:
+  - type: worker
+    name: anonymous-message-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        value: "8747004622,5977916173"
+      - key: DB_PATH
+        value: "/var/data/messages.db"
+    disk:
+      name: bot-data
+      mountPath: /var/data
+      sizeGB: 1
